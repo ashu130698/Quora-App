@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Notifications - Quora</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+      <div class="nav-container">
+        <div class="nav-left">
+          <a href="javascript:void(0)" class="logo" onclick="goToHome()"
+            >Quora</a
+          >
+          <button class="nav-btn" onclick="goToHome()">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z" />
+            </svg>
+            <span>Home</span>
+          </button>
+          <button class="nav-btn">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z"
+              />
+            </svg>
+            <span>Following</span>
+          </button>
+          <button class="nav-btn">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M21 6h-2v9H6v2c0 .55.45 1 1 1h11l4 4V7c0-.55-.45-1-1-1zm-4 6V3c0-.55-.45-1-1-1H3c-.55 0-1 .45-1 1v14l4-4h10c.55 0 1-.45 1-1z"
+              />
+            </svg>
+            <span>Answer</span>
+          </button>
+          <button class="nav-btn">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M4 6H2v14c0 1.1.9 2 2 2h14v-2H4V6zm16-4H8c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-1 9H9V9h10v2zm-4 4H9v-2h6v2zm4-8H9V5h10v2z"
+              />
+            </svg>
+            <span>Spaces</span>
+          </button>
+          <button class="nav-btn active" onclick="goToNotifications()">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.89 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"
+              />
+            </svg>
+            <span>Notifications</span>
+          </button>
+        </div>
+        <div class="nav-center">
+          <div class="search-box">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="#636466">
+              <path
+                d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"
+              />
+            </svg>
+            <input type="text" placeholder="Search Quora" />
+          </div>
+        </div>
+        <div class="nav-right">
+          <button class="profile-btn">
+            <div class="avatar">U</div>
+          </button>
+          <button class="add-question-btn">
+            <span>Add question</span>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <div class="notifications-container">
+      <!-- Filters Sidebar -->
+      <aside class="filters-sidebar">
+        <h3 class="filters-title">Filters</h3>
+        <div class="filters-list">
+          <button class="filter-item active">All Notifications</button>
+          <button class="filter-item">Stories</button>
+          <button class="filter-item">Questions</button>
+          <button class="filter-item">
+            <span>Spaces</span>
+            <span class="filter-count">9</span>
+          </button>
+          <button class="filter-item">People updates</button>
+          <button class="filter-item">Comments and mentions</button>
+          <button class="filter-item">Upvotes</button>
+          <button class="filter-item">Your content</button>
+          <button class="filter-item">
+            <span>Your profile</span>
+            <span class="filter-count">1</span>
+          </button>
+          <button class="filter-item">
+            <span>Announcements</span>
+            <span class="filter-count">1</span>
+          </button>
+          <button class="filter-item">
+            <span>Earnings</span>
+            <span class="filter-count">1</span>
+          </button>
+          <button class="filter-item">Subscriptions</button>
+        </div>
+      </aside>
+
+      <!-- Notifications Feed -->
+      <main class="notifications-feed">
+        <div class="notification-card">
+          <div class="notif-icon">📚</div>
+          <div class="notif-content">
+            <div class="notif-header">
+              <span class="notif-source">Daily Dose Of Idioms</span>
+              <span class="notif-date">· October 24</span>
+              <button class="notif-menu">⋯</button>
+            </div>
+            <h4 class="notif-title">
+              Idiom #1157 — 'To Have One's Back Against The Wall'
+            </h4>
+            <p class="notif-subtitle">Read this and 15 more new items.</p>
+          </div>
+        </div>
+
+        <div class="notification-card">
+          <div class="notif-icon">📖</div>
+          <div class="notif-content">
+            <div class="notif-header">
+              <span class="notif-source">Daily Dose Of Vocabulary</span>
+              <span class="notif-date">· October 24</span>
+              <button class="notif-menu">⋯</button>
+            </div>
+            <h4 class="notif-title">Word #1401 — 'Aglow'</h4>
+            <p class="notif-subtitle">Read this and 15 more new items.</p>
+          </div>
+        </div>
+
+        <div class="notification-card">
+          <div class="notif-icon">💡</div>
+          <div class="notif-content">
+            <div class="notif-header">
+              <span class="notif-source"
+                >Highlight in Success and Happiness</span
+              >
+              <span class="notif-date"
+                >· Posted by Anastasia Bulava · October 21</span
+              >
+              <button class="notif-menu">⋯</button>
+            </div>
+            <h4 class="notif-title">
+              The Question about the money spells: "I need my financial
+              situation to change. I want abundance to flow so that I don."
+            </h4>
+          </div>
+        </div>
+
+        <div class="notification-card">
+          <div class="notif-icon">❓</div>
+          <div class="notif-content">
+            <div class="notif-header">
+              <span class="notif-source">Question for You</span>
+              <span class="notif-date">· October 19</span>
+              <button class="notif-menu">⋯</button>
+            </div>
+            <h4 class="notif-title">
+              Which one is better, Nootan or Chugh, for preparing an ISC board
+              exam in chemistry?
+            </h4>
+            <p class="notif-subtitle">
+              Write an answer and share your knowledge.
+            </p>
+            <span class="notif-badge">✕ Passed</span>
+          </div>
+        </div>
+
+        <div class="notification-card">
+          <div class="notif-icon">📦</div>
+          <div class="notif-content">
+            <div class="notif-header">
+              <span class="notif-source">Highlight in Unboxing JEE</span>
+              <span class="notif-date">· October 18</span>
+              <button class="notif-menu">⋯</button>
+            </div>
+            <h4 class="notif-title">
+              Congratulations, your answers had 4,224 views in the past week!
+            </h4>
+          </div>
+        </div>
+
+        <div class="notification-card">
+          <div class="notif-icon">📦</div>
+          <div class="notif-content">
+            <div class="notif-header">
+              <span class="notif-source">Highlight in Unboxing JEE</span>
+              <span class="notif-date"
+                >· Posted by Ankit Kumar Gupta · October 13</span
+              >
+              <button class="notif-menu">⋯</button>
+            </div>
+            <h4 class="notif-title">Help him man...</h4>
+          </div>
+        </div>
+      </main>
+    </div>
+    <script>
+      function goToHome() {
+        window.location.href = "index.html";
+      }
+
+      function goToNotifications() {
+        if (window.location.pathname.includes("notifications.html")) {
+          window.location.reload();
+        } else {
+          window.location.href = "notifications.html";
+        }
+      }
+    </script>
+
+    <script src="script.js"></script>
+  </body>
+</html>
